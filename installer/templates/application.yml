@@ -1,0 +1,54 @@
+# =====================================================================
+#  Налаштування встановленої версії вебзастосунку готелю.
+#  Файл зчитується автоматично з теки config/ поруч із застосунком
+#  і має пріоритет над вбудованими налаштуваннями.
+# =====================================================================
+server:
+  port: 8080
+
+app:
+  # Адреса, за якою користувачі відкривають систему (використовується в посиланнях у листах)
+  public-url: http://localhost:8080
+
+  # Вбудований PostgreSQL: дані зберігаються в теці data/postgres, встановлювати СУБД не потрібно.
+  # Для роботи із зовнішнім сервером PostgreSQL встановіть enabled: false і заповніть spring.datasource нижче.
+  embedded-db:
+    enabled: true
+
+  security:
+    # Унікальні секрети згенеровано під час створення інсталяційного пакета
+    jwt-secret: "__JWT_SECRET__"
+    # Двофакторна автентифікація адміністраторів (рекомендовано не вимикати)
+    admin-mfa-required: true
+    # true — якщо система працює через HTTPS
+    cookie-secure: false
+
+  payment:
+    callback-secret: "__PAYMENT_SECRET__"
+    # Stripe: замініть sandbox на stripe і вкажіть ключі з dashboard.stripe.com (Developers → API keys / Webhooks)
+    gateway: sandbox
+    stripe:
+      secret-key: ""
+      webhook-secret: ""
+
+  mail:
+    # file — листи зберігаються у теці data/mail-outbox; smtp — надсилання через SMTP (див. spring.mail)
+    mode: file
+
+  # Демонстраційні номери та бронювання створюються лише при першому запуску з порожньою базою
+  seed:
+    demo-data: true
+
+#spring:
+#  datasource:
+#    url: jdbc:postgresql://localhost:5432/hotel
+#    username: hotel
+#    password: hotel
+#  mail:
+#    host: smtp.example.com
+#    port: 587
+#    username: user
+#    password: secret
+#    properties:
+#      mail.smtp.auth: true
+#      mail.smtp.starttls.enable: true

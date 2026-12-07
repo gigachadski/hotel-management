@@ -1,0 +1,66 @@
+# =====================================================================
+#  Розгортання вебзастосунку готелю в Docker:
+#    PostgreSQL 17 + застосунок + Mailpit (перегляд листів за адресою http://localhost:8025)
+#  Запуск:  docker compose up -d --build      → http://localhost:8080
+#  Перед використанням у продакшені змініть паролі та секрети (файл .env).
+# =====================================================================
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hotel
+      POSTGRES_USER: ${DB_USERNAME:-hotel}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-hotel}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-hotel} -d hotel"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mail:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/hotel
+      DB_USERNAME: ${DB_USERNAME:-hotel}
+      DB_PASSWORD: ${DB_PASSWORD:-hotel}
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL:-http://localhost:8080}
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-long-random-secret-at-least-32-bytes}
+      PAYMENT_CALLBACK_SECRET: ${PAYMENT_CALLBACK_SECRET:-change-me-payment-callback-secret}
+      # Stripe: PAYMENT_GATEWAY=stripe і ключі з Stripe Dashboard (задаються у файлі .env поруч із цим файлом)
+      PAYMENT_GATEWAY: ${PAYMENT_GATEWAY:-sandbox}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      # Пошта: за замовчуванням — тестовий поштовий сервер «mail»; справжній SMTP (Gmail, Brevo) задається у .env
+      MAIL_MODE: ${MAIL_MODE:-smtp}
+      MAIL_HOST: ${MAIL_HOST:-mail}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-false}
+      MAIL_STARTTLS: ${MAIL_STARTTLS:-false}
+      MAIL_SSL: ${MAIL_SSL:-false}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-no-reply@hotel.local}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+    volumes:
+      - app-data:/app/data
+      - app-logs:/app/logs
+
+volumes:
+  db-data:
+  app-data:
+  app-logs:

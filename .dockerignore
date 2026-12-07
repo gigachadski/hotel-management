@@ -1,0 +1,10 @@
+**/node_modules
+frontend/dist
+backend/target
+backend/data
+backend/logs
+dist
+.git
+.idea
+
+.env
