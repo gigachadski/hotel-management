@@ -1,0 +1,939 @@
+/* =====================================================================
+   Інтерфейс адміністратора
+   ===================================================================== */
+.admin {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.admin__sidebar {
+  background: var(--pine-800);
+  color: #cfdcd5;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 20px 14px;
+  gap: 20px;
+}
+
+.admin__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.admin__brand a {
+  text-decoration: none;
+}
+
+.admin__close {
+  display: none;
+  color: #cfdcd5;
+}
+
+.admin__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.admin__nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  color: #cfdcd5;
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.admin__nav a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.admin__nav a.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  box-shadow: inset 3px 0 0 #c2364f;
+}
+
+.admin__user {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--fs-sm);
+}
+
+.admin__user a,
+.admin__logout {
+  color: #cfdcd5;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin__user-name {
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.admin__logout {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.admin__logout:hover,
+.admin__user a:hover {
+  color: #fff;
+}
+
+.admin__content {
+  min-width: 0;
+}
+
+.admin__topbar {
+  display: none;
+}
+
+.admin__main {
+  padding: 28px clamp(16px, 3vw, 36px) 48px;
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .admin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin__sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 272px;
+    z-index: 80;
+    transform: translateX(-100%);
+    /* закрите меню недоступне з клавіатури та для скрінрідера */
+    visibility: hidden;
+    transition:
+      transform 0.2s ease-out,
+      visibility 0s linear 0.2s;
+  }
+
+  .admin__sidebar--open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.2s ease-out;
+  }
+
+  .admin__close {
+    display: inline-grid;
+  }
+
+  .admin__scrim {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 36, 31, 0.4);
+    z-index: 70;
+  }
+
+  .admin__topbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+}
+
+.admin-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-page__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-page__title {
+  font-size: var(--fs-xl);
+}
+
+.admin-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  min-width: 0;
+}
+
+.admin-card__title {
+  font-size: var(--fs-md);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.admin-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1100px) {
+  .admin-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Показники дня: смуга, а не набір однакових карток ---------- */
+.today {
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.today__metric {
+  flex: 1 1 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 0 -1px -1px 0;
+}
+
+.today__metric--main {
+  flex: 1.6 1 220px;
+  background: var(--pine);
+  color: #fff;
+}
+
+.today__metric--main .today__label {
+  color: #b9cfc4;
+}
+
+.today__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.today__value--money {
+  font-size: var(--fs-lg);
+}
+
+.today__label {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+/* ---------- Рух гостей ---------- */
+.movements {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.movements__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.movements li:last-child .movements__item {
+  border-bottom: 0;
+}
+
+.movements__item:hover {
+  background: #f5f8f4;
+}
+
+.movements__item .grow {
+  display: flex;
+  flex-direction: column;
+}
+
+.movements__name {
+  font-weight: 500;
+}
+
+/* ---------- Панель інструментів ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.toolbar .select,
+.toolbar .input[type='date'] {
+  width: auto;
+}
+
+.toolbar__search {
+  position: relative;
+  flex: 1 1 260px;
+}
+
+.toolbar__search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+.toolbar__search .input {
+  padding-left: 36px;
+}
+
+.input--sm,
+.select--sm {
+  min-height: 34px;
+  padding: 5px 10px;
+  font-size: var(--fs-sm);
+  width: auto;
+}
+
+.mono-code {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  letter-spacing: 0.02em;
+}
+
+.table-thumb {
+  width: 64px;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.table tr.is-muted td {
+  color: var(--muted);
+}
+
+.form-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-grid--3 .span-3 {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+  .form-grid--3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-section {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.form-section legend {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.estimate {
+  background: var(--mist);
+  padding: 4px 14px;
+  border-radius: var(--r-md);
+}
+
+/* ---------- Картка бронювання (бічна панель) ---------- */
+.drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.drawer__guest {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+}
+
+.drawer__section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawer__title {
+  font-size: var(--fs-md);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.drawer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--mist);
+  border-radius: var(--r-md);
+}
+
+.tx-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tx-list__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-sm);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 16px;
+  border-left: 2px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: var(--fs-sm);
+}
+
+.timeline__item {
+  position: relative;
+}
+
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--pine-600);
+}
+
+/* ---------- Фотографії номера ---------- */
+.photos {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.photos__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.photos__item {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.photos__item img {
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  object-fit: cover;
+}
+
+.photos__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px;
+}
+
+/* ---------- Стан номерів ---------- */
+.hk-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.hk-tile {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--grey);
+  border-radius: var(--r-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hk-tile--CLEAN {
+  border-top-color: var(--green);
+}
+
+.hk-tile--DIRTY {
+  border-top-color: var(--berry);
+}
+
+.hk-tile--IN_PROGRESS {
+  border-top-color: var(--ochre);
+}
+
+.hk-tile--INSPECTION {
+  border-top-color: var(--blue);
+}
+
+.hk-tile__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hk-tile__number {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.hk-tile__badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.hk-tile__actions,
+.hk-tile__select {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.hk-tile__select .select {
+  width: 100%;
+}
+
+.hk-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--grey);
+  flex: none;
+}
+
+.hk-dot--CLEAN {
+  background: var(--green);
+}
+
+.hk-dot--DIRTY {
+  background: var(--berry);
+}
+
+.hk-dot--IN_PROGRESS {
+  background: var(--ochre);
+}
+
+.hk-dot--INSPECTION {
+  background: var(--blue);
+}
+
+/* =====================================================================
+   «Шахматка»
+   ===================================================================== */
+.chess-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.chess-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 20px 6px;
+}
+
+.chess-card__head .admin-card__title {
+  margin: 0;
+}
+
+.chess-card__hint {
+  padding: 0 20px 12px;
+}
+
+.chess {
+  --room-col: 168px;
+  border-top: 1px solid var(--line);
+  user-select: none;
+  touch-action: pan-x pan-y;
+}
+
+.chess__scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+
+.chess__row {
+  display: flex;
+  min-width: calc(var(--room-col) + var(--cell) * var(--days));
+  border-bottom: 1px solid var(--line);
+}
+
+.chess__row--inactive {
+  opacity: 0.55;
+}
+
+.chess__row--head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #f7f9f6;
+}
+
+.chess__room {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  flex: none;
+  width: var(--room-col);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  background: var(--paper);
+  border-right: 1px solid var(--line-strong);
+  min-height: 44px;
+}
+
+.chess__corner {
+  background: #f7f9f6;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.chess__room-number {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-md);
+  min-width: 34px;
+}
+
+.chess__room-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.chess__room-cat {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chess__day {
+  position: relative;
+  flex: none;
+  width: var(--cell);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 4px 0;
+  border-right: 1px solid var(--line);
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+}
+
+.chess__dow {
+  color: var(--muted);
+}
+
+.chess__date {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.chess__month {
+  font-size: 10px;
+  line-height: 1;
+  color: var(--pine-600);
+}
+
+.chess__day--today .chess__month {
+  color: #f6d5dc;
+}
+
+.chess__day--weekend {
+  background: #eef2ec;
+}
+
+.chess__day--today {
+  background: var(--berry);
+  color: #fff;
+}
+
+.chess__day--today .chess__dow {
+  color: #f6d5dc;
+}
+
+.chess__track {
+  position: relative;
+  display: flex;
+}
+
+.chess__cell {
+  flex: none;
+  width: var(--cell);
+  height: 44px;
+  border-right: 1px solid var(--line);
+  cursor: cell;
+}
+
+.chess__cell:hover {
+  background: var(--pine-100);
+}
+
+.chess__cell--weekend {
+  background: #f6f8f4;
+}
+
+.chess__cell--past {
+  background: repeating-linear-gradient(135deg, #f4f5f3, #f4f5f3 4px, #eef0ed 4px, #eef0ed 8px);
+  cursor: default;
+}
+
+.chess__cell--past:hover {
+  background: repeating-linear-gradient(135deg, #f4f5f3, #f4f5f3 4px, #eef0ed 4px, #eef0ed 8px);
+}
+
+.chess__cell--today {
+  box-shadow: inset 2px 0 0 var(--berry), inset -2px 0 0 var(--berry);
+}
+
+.chess__cell--selected,
+.chess__cell--selected:hover {
+  background: var(--blue-100);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+
+.chess__bar {
+  position: absolute;
+  top: 6px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.chess__bar:hover {
+  filter: brightness(0.96);
+  z-index: 2;
+}
+
+.chess__bar-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chess__bar--PENDING {
+  background: var(--ochre-100);
+  border-color: #d9b46e;
+  color: #6b4609;
+}
+
+.chess__bar--CONFIRMED {
+  background: var(--blue-100);
+  border-color: #8fb3cb;
+  color: #1d3d52;
+}
+
+.chess__bar--CHECKED_IN {
+  background: var(--pine);
+  border-color: var(--pine-800);
+  color: #fff;
+}
+
+.chess__bar--CHECKED_OUT {
+  background: var(--grey-100);
+  border-color: #c7ccc8;
+  color: var(--grey);
+}
+
+/* бронювання з боргом позначається ягідною лінією зліва */
+.chess__bar--due {
+  box-shadow: inset 4px 0 0 var(--berry);
+  padding-left: 12px;
+}
+
+.chess-legend {
+  list-style: none;
+  margin: 0;
+  padding: 12px 20px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.chess-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chess-legend__swatch {
+  display: inline-block;
+  width: 22px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid;
+}
+
+.chess-legend__swatch--due {
+  background: var(--paper);
+  border-color: var(--line-strong);
+  box-shadow: inset 4px 0 0 var(--berry);
+}
+
+@media (max-width: 700px) {
+  .chess {
+    --room-col: 92px;
+  }
+
+  .chess__room-cat {
+    display: none;
+  }
+}
+
+/* ---------- Адмінка на телефоні ---------- */
+@media (max-width: 640px) {
+  .admin__main {
+    padding: 18px 14px 40px;
+  }
+
+  .admin-page__title {
+    font-size: 1.35rem;
+  }
+
+  .admin-page__head .btn {
+    width: 100%;
+  }
+
+  .toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .toolbar__search,
+  .toolbar > .select,
+  .toolbar > .btn {
+    grid-column: 1 / -1;
+  }
+
+  .toolbar .select,
+  .toolbar .input[type='date'] {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .today__metric {
+    flex: 1 1 45%;
+    padding: 12px 14px;
+  }
+
+  .today__metric--main {
+    flex-basis: 100%;
+  }
+
+  .chess-card__head {
+    padding: 14px 14px 6px;
+  }
+
+  .chess-card__head .row {
+    width: 100%;
+  }
+
+  .chess-card__head .input--sm {
+    flex: 1;
+  }
+
+  .chess-card__hint {
+    padding: 0 14px 10px;
+  }
+
+  .admin-card {
+    padding: 16px 14px;
+  }
+
+  .drawer__actions .btn {
+    flex: 1 1 calc(50% - 8px);
+  }
+}
