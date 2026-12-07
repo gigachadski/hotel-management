@@ -1,0 +1,29 @@
+# Налаштування для автоматичних тестів: вбудований PostgreSQL на випадковому порту з чистою базою
+app:
+  public-url: http://localhost
+  embedded-db:
+    enabled: true
+    port: 0
+    data-dir: ${java.io.tmpdir}/hotel-test-postgres
+    clean-data-dir: true
+  mail:
+    mode: log
+  storage:
+    upload-dir: ${java.io.tmpdir}/hotel-test-uploads
+  security:
+    admin-mfa-required: true
+    rate-limit:
+      login-per-minute: 1000
+      register-per-minute: 1000
+      password-reset-per-minute: 1000
+      mfa-per-minute: 1000
+  payment:
+    # тести завжди на вбудованому шлюзі, незалежно від локального .env
+    gateway: sandbox
+    callback-url: http://localhost:1/api/payments/webhook
+
+logging:
+  file:
+    path: ${java.io.tmpdir}/hotel-test-logs
+  level:
+    http: WARN
