@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="uk">
+<head><meta charset="UTF-8"><title>Повернення коштів</title></head>
+<body style="margin:0;background:#f3efe7;padding:24px 12px;">
+<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;">
+    <div th:replace="~{mail/fragments :: header}"></div>
+    <div style="padding:28px 32px;font-family:Arial,sans-serif;color:#26302c;line-height:1.6;">
+        <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:24px;margin:0 0 12px;">Повернення коштів</h1>
+        <p style="margin:0 0 8px;">За бронюванням <b th:text="${b.code}">CODE</b> ініційовано повернення
+            <b th:text="${b.amount}">0 грн</b>.</p>
+        <p style="margin:0;">Кошти, повернені на банківську картку, зазвичай зараховуються протягом 1–7 банківських днів
+            залежно від банку-емітента.</p>
+    </div>
+    <div th:replace="~{mail/fragments :: footer}"></div>
+</div>
+</body>
+</html>

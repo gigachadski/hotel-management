@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="uk">
+<head><meta charset="UTF-8"><title>Бронювання змінено</title></head>
+<body style="margin:0;background:#f3efe7;padding:24px 12px;">
+<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;">
+    <div th:replace="~{mail/fragments :: header}"></div>
+    <div style="padding:28px 32px;font-family:Arial,sans-serif;color:#26302c;line-height:1.6;">
+        <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:24px;margin:0 0 12px;">Бронювання змінено</h1>
+        <p style="margin:0;">Умови вашого бронювання оновлено. Актуальні деталі:</p>
+        <div th:replace="~{mail/fragments :: details}"></div>
+        <div style="text-align:center;margin:24px 0 8px;">
+            <a th:replace="~{mail/fragments :: button(${b.link}, 'Переглянути бронювання')}"></a>
+        </div>
+    </div>
+    <div th:replace="~{mail/fragments :: footer}"></div>
+</div>
+</body>
+</html>

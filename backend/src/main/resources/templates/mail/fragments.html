@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="uk">
+<body>
+<!-- Шапка листа -->
+<div th:fragment="header" style="background:#1f3a34;padding:28px 32px;border-radius:14px 14px 0 0;">
+    <div style="font-family:Georgia,'Times New Roman',serif;font-size:24px;color:#f5efe4;letter-spacing:0.5px;"
+         th:text="${hotel.name()}">Готель</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:#c9d8d2;margin-top:4px;" th:text="${hotel.address()}">Адреса</div>
+</div>
+
+<!-- Підвал листа -->
+<div th:fragment="footer" style="padding:22px 32px;font-family:Arial,sans-serif;font-size:12px;color:#7a7f7c;line-height:1.6;">
+    <div th:text="${hotel.name()} + ' · ' + ${hotel.address()}">Готель</div>
+    <div>Тел.: <span th:text="${hotel.phone()}"></span> · Email: <span th:text="${hotel.email()}"></span></div>
+    <div style="margin-top:8px;">Цей лист сформовано автоматично, відповідати на нього не потрібно.</div>
+</div>
+
+<!-- Таблиця деталей бронювання -->
+<table th:fragment="details" role="presentation" cellpadding="0" cellspacing="0"
+       style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;color:#26302c;margin:18px 0;">
+    <tr><td style="padding:8px 0;color:#6b736f;">Номер бронювання</td><td style="padding:8px 0;text-align:right;font-weight:bold;letter-spacing:1px;" th:text="${b.code}">CODE</td></tr>
+    <tr><td style="padding:8px 0;color:#6b736f;border-top:1px solid #ece7de;">Гість</td><td style="padding:8px 0;text-align:right;border-top:1px solid #ece7de;" th:text="${b.guestName}">Гість</td></tr>
+    <tr><td style="padding:8px 0;color:#6b736f;border-top:1px solid #ece7de;">Номер</td><td style="padding:8px 0;text-align:right;border-top:1px solid #ece7de;" th:text="${b.roomName} + ' (№' + ${b.roomNumber} + ', ' + ${b.category} + ')'">Номер</td></tr>
+    <tr><td style="padding:8px 0;color:#6b736f;border-top:1px solid #ece7de;">Заїзд</td><td style="padding:8px 0;text-align:right;border-top:1px solid #ece7de;" th:text="${b.checkIn} + ' з ' + ${hotel.checkInTime()}">Заїзд</td></tr>
+    <tr><td style="padding:8px 0;color:#6b736f;border-top:1px solid #ece7de;">Виїзд</td><td style="padding:8px 0;text-align:right;border-top:1px solid #ece7de;" th:text="${b.checkOut} + ' до ' + ${hotel.checkOutTime()}">Виїзд</td></tr>
+    <tr><td style="padding:8px 0;color:#6b736f;border-top:1px solid #ece7de;">Тривалість / гостей</td><td style="padding:8px 0;text-align:right;border-top:1px solid #ece7de;" th:text="${b.nights} + ' · ' + ${b.guests} + ' гост.'">Ночі</td></tr>
+    <tr><td style="padding:8px 0;color:#6b736f;border-top:1px solid #ece7de;">Проживання</td><td style="padding:8px 0;text-align:right;border-top:1px solid #ece7de;" th:text="${b.accommodation}">0</td></tr>
+    <tr><td style="padding:8px 0;color:#6b736f;border-top:1px solid #ece7de;">Туристичний збір</td><td style="padding:8px 0;text-align:right;border-top:1px solid #ece7de;" th:text="${b.tax}">0</td></tr>
+    <tr><td style="padding:10px 0;font-weight:bold;border-top:2px solid #26302c;">Разом</td><td style="padding:10px 0;text-align:right;font-weight:bold;border-top:2px solid #26302c;" th:text="${b.total}">0</td></tr>
+    <tr><td style="padding:6px 0;color:#6b736f;">Сплачено</td><td style="padding:6px 0;text-align:right;" th:text="${b.paid}">0</td></tr>
+    <tr th:if="${b.hasBalance}"><td style="padding:6px 0;color:#a33b2c;">До сплати</td><td style="padding:6px 0;text-align:right;color:#a33b2c;font-weight:bold;" th:text="${b.balance}">0</td></tr>
+</table>
+
+<!-- Кнопка -->
+<a th:fragment="button(href, label)" th:href="${href}" th:text="${label}"
+   style="display:inline-block;background:#1f3a34;color:#ffffff;text-decoration:none;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;padding:13px 26px;border-radius:10px;">Кнопка</a>
+</body>
+</html>

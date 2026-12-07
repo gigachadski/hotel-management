@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="uk">
+<head><meta charset="UTF-8"><title>Бронювання скасовано</title></head>
+<body style="margin:0;background:#f3efe7;padding:24px 12px;">
+<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;">
+    <div th:replace="~{mail/fragments :: header}"></div>
+    <div style="padding:28px 32px;font-family:Arial,sans-serif;color:#26302c;line-height:1.6;">
+        <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:24px;margin:0 0 12px;">Бронювання скасовано</h1>
+        <p style="margin:0 0 8px;">Бронювання <b th:text="${b.code}">CODE</b> на
+            <span th:text="${b.checkIn} + ' – ' + ${b.checkOut}"></span> скасовано.</p>
+        <p th:if="${b.cancellationReason}" style="margin:0 0 8px;">Причина: <span th:text="${b.cancellationReason}"></span></p>
+        <p style="margin:0;">Якщо бронювання було оплачене, адміністратор опрацює повернення коштів відповідно до умов скасування,
+            про що ви отримаєте окремий лист.</p>
+        <div style="text-align:center;margin:24px 0 8px;">
+            <a th:replace="~{mail/fragments :: button(${publicUrl}, 'Знайти інші дати')}"></a>
+        </div>
+    </div>
+    <div th:replace="~{mail/fragments :: footer}"></div>
+</div>
+</body>
+</html>

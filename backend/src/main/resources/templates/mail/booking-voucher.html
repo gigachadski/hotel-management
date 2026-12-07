@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="uk">
+<head><meta charset="UTF-8"><title>Ваучер на проживання</title></head>
+<body style="margin:0;background:#f3efe7;padding:24px 12px;">
+<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+    <div th:replace="~{mail/fragments :: header}"></div>
+    <div style="padding:28px 32px;font-family:Arial,sans-serif;color:#26302c;line-height:1.6;">
+        <div style="display:inline-block;background:#e3efe8;color:#1f5c3f;font-size:12px;font-weight:bold;letter-spacing:1px;padding:5px 12px;border-radius:20px;text-transform:uppercase;">Оплачено</div>
+        <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:26px;margin:14px 0 8px;">Ваучер на проживання</h1>
+        <p style="margin:0;">Шановна(ий) <span th:text="${b.guestName}">гостю</span>, оплату отримано — ваше бронювання гарантовано.
+            Пред'явіть цей ваучер або назвіть код бронювання на рецепції.</p>
+        <div style="margin:22px 0;padding:18px;border:2px dashed #c9b994;border-radius:12px;text-align:center;">
+            <div style="font-size:12px;color:#6b736f;text-transform:uppercase;letter-spacing:1px;">Код бронювання</div>
+            <div style="font-family:'Courier New',monospace;font-size:30px;font-weight:bold;letter-spacing:6px;margin-top:4px;" th:text="${b.code}">CODE</div>
+        </div>
+        <div th:replace="~{mail/fragments :: details}"></div>
+        <p style="margin:0;font-size:13px;color:#6b736f;">Заселення з <b th:text="${hotel.checkInTime()}">14:00</b>,
+            виселення до <b th:text="${hotel.checkOutTime()}">12:00</b>. При поселенні необхідно пред'явити документ, що посвідчує особу.</p>
+        <div style="text-align:center;margin:24px 0 8px;">
+            <a th:replace="~{mail/fragments :: button(${b.link}, 'Моє бронювання')}"></a>
+        </div>
+    </div>
+    <div th:replace="~{mail/fragments :: footer}"></div>
+</div>
+</body>
+</html>
