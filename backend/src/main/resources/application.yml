@@ -1,0 +1,179 @@
+# =====================================================================
+#  Основна конфігурація вебзастосунку підтримки діяльності готелю.
+#  Усі чутливі значення можна перевизначити змінними оточення.
+# =====================================================================
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  error:
+    include-message: never
+    include-stacktrace: never
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: hotel-management
+  # Локальні секрети (ключі Stripe тощо) у форматі КЛЮЧ=значення: файл .env у корені проєкту
+  # (запуск з backend/) або поруч із jar. Змінні оточення мають вищий пріоритет.
+  config:
+    import: "optional:file:../.env[.properties],optional:file:./.env[.properties]"
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/hotel}
+    username: ${DB_USERNAME:hotel}
+    password: ${DB_PASSWORD:hotel}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 30MB
+  thymeleaf:
+    cache: true
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${MAIL_STARTTLS:false}
+      mail.smtp.starttls.required: ${MAIL_STARTTLS:false}
+      # порт 465 (SMTPS) замість 587 + STARTTLS
+      mail.smtp.ssl.enable: ${MAIL_SSL:false}
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+      roles: ADMIN
+  health:
+    mail:
+      enabled: false
+
+logging:
+  file:
+    path: ${LOG_PATH:./logs}
+
+app:
+  # Адреса, за якою користувачі відкривають застосунок (для посилань у листах та редиректів платіжного шлюзу)
+  public-url: ${APP_PUBLIC_URL:http://localhost:8080}
+  hotel:
+    name: ${HOTEL_NAME:Готель «Калина»}
+    description: Затишний бутик-готель у центрі міста з сучасними номерами, сніданками та цілодобовою рецепцією.
+    address: ${HOTEL_ADDRESS:м. Київ, вул. Садова, 12}
+    phone: ${HOTEL_PHONE:+380 44 000 00 00}
+    email: ${HOTEL_EMAIL:info@hotel.local}
+    timezone: Europe/Kyiv
+    check-in-time: "14:00"
+    check-out-time: "12:00"
+    currency: UAH
+  security:
+    # Секрет для підпису JWT (HMAC-SHA256). ОБОВ'ЯЗКОВО змініть у продакшені (мінімум 32 символи).
+    jwt-secret: ${JWT_SECRET:dev-only-secret-change-me-please-0123456789abcdef}
+    access-token-ttl: 15m
+    refresh-token-ttl: 14d
+    mfa-token-ttl: 5m
+    admin-mfa-required: ${ADMIN_MFA_REQUIRED:true}
+    max-failed-logins: 5
+    lockout-duration: 15m
+    password-reset-ttl: 30m
+    cookie-secure: ${COOKIE_SECURE:false}
+    rate-limit:
+      login-per-minute: 10
+      register-per-minute: 5
+      password-reset-per-minute: 3
+      mfa-per-minute: 10
+  booking:
+    unpaid-hold: 60m
+    free-cancellation-days: 3
+    late-cancellation-refund-percent: 50
+    max-nights: 30
+    max-advance-days: 365
+  pricing:
+    # Туристичний збір за одного гостя за одну добу (ст. 268 ПКУ). Ставку встановлює місцева рада, але не більше
+    # 0,5 % мінімальної зарплати на 1 січня для внутрішнього туризму (у 2026 р. — 43,24 грн) і 5 % для в'їзного.
+    # Збір сплачують і громадяни України; пільговики (п. 268.2.2 ПКУ) звільняються за документами на рецепції.
+    tourist-tax-per-guest-night: ${TOURIST_TAX:40.00}
+  housekeeping:
+    # true - після прибирання номер переходить у статус «На перевірці» і стає доступним лише після перевірки адміністратором
+    inspection-required: ${HOUSEKEEPING_INSPECTION:false}
+    stayover-cron: "0 0 6 * * *"
+  payment:
+    # sandbox - вбудований тестовий шлюз; stripe - Stripe Checkout (потрібні STRIPE_SECRET_KEY і STRIPE_WEBHOOK_SECRET)
+    gateway: ${PAYMENT_GATEWAY:sandbox}
+    callback-secret: ${PAYMENT_CALLBACK_SECRET:dev-only-payment-callback-secret-0123456789}
+    callback-url: ${PAYMENT_CALLBACK_URL:http://localhost:${server.port}/api/payments/webhook}
+    # час на проходження оплати (Stripe вимагає щонайменше 30 хвилин)
+    session-ttl: ${PAYMENT_SESSION_TTL:30m}
+    stripe:
+      secret-key: ${STRIPE_SECRET_KEY:}
+      webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+  mail:
+    # smtp - надсилання через SMTP-сервер; file - збереження листів у теку outbox-dir; log - лише запис у журнал
+    mode: ${MAIL_MODE:file}
+    # адреса відправника: для Gmail — та сама, що й MAIL_USERNAME (інакше Gmail її підмінить)
+    from: ${MAIL_FROM:${MAIL_FROM_NAME:Готель «Калина»} <${MAIL_FROM_ADDRESS:no-reply@hotel.local}>}
+    outbox-dir: ${MAIL_OUTBOX_DIR:./data/mail-outbox}
+  storage:
+    upload-dir: ${UPLOAD_DIR:./data/uploads}
+  embedded-db:
+    enabled: ${EMBEDDED_DB:false}
+    port: ${EMBEDDED_DB_PORT:54329}
+    data-dir: ${EMBEDDED_DB_DIR:./data/postgres}
+    database: hotel
+    clean-data-dir: false
+  seed:
+    demo-data: ${SEED_DEMO_DATA:true}
+    admin-email: ${SEED_ADMIN_EMAIL:admin@hotel.local}
+    admin-password: ${SEED_ADMIN_PASSWORD:Admin#2026}
+    housekeeper-email: maid@hotel.local
+    housekeeper-password: ${SEED_HOUSEKEEPER_PASSWORD:Maid#2026}
+    guest-email: guest@hotel.local
+    guest-password: ${SEED_GUEST_PASSWORD:Guest#2026}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+
+---
+# Автономний режим: вбудований PostgreSQL, нічого встановлювати не потрібно
+spring:
+  config:
+    activate:
+      on-profile: standalone
+app:
+  embedded-db:
+    enabled: true
+
+---
+# Режим розробки: фронтенд працює через Vite dev server (порт 5173)
+spring:
+  config:
+    activate:
+      on-profile: dev
+  thymeleaf:
+    cache: false
+app:
+  public-url: ${APP_PUBLIC_URL:http://localhost:5173}
+  embedded-db:
+    enabled: ${EMBEDDED_DB:true}
