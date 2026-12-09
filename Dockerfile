@@ -1,9 +1,3 @@
-# =====================================================================
-#  Багатоетапна збірка образу вебзастосунку готелю
-#  docker build -t hotel-management .
-# =====================================================================
-
-# --- 1. Клієнтська частина ---
 FROM node:22-alpine AS frontend
 WORKDIR /src/frontend
 COPY frontend/package.json frontend/package-lock.json ./
@@ -11,7 +5,6 @@ RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
 RUN npm run build
 
-# --- 2. Серверна частина ---
 FROM maven:3.9-eclipse-temurin-21 AS backend
 WORKDIR /src/backend
 COPY backend/pom.xml ./
@@ -20,7 +13,6 @@ COPY backend/src ./src
 COPY --from=frontend /src/frontend/dist /src/frontend/dist
 RUN mvn -B -q package -DskipTests
 
-# --- 3. Образ для запуску ---
 FROM eclipse-temurin:21-jre
 RUN useradd --system --create-home --home-dir /app hotel
 WORKDIR /app
