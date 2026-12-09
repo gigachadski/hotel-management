@@ -1,8 +1,3 @@
-﻿# =====================================================================
-#  Збірка вебзастосунку: клієнтська частина (React) + серверна (Spring Boot)
-#  Результат: backend/target/hotel-management.jar (містить зібраний фронтенд)
-#  Використання:  powershell -ExecutionPolicy Bypass -File build.ps1 [-SkipTests]
-# =====================================================================
 param([switch]$SkipTests)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
