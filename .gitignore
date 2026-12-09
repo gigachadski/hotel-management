@@ -1,32 +1,24 @@
-# Збірка
+
 backend/target/
 frontend/dist/
 frontend/node_modules/
 dist/
 
-# Дані та журнали локального запуску
+
 backend/data/
 backend/logs/
 data/
 logs/
 
-# IDE
+
 .idea/
 *.iml
 .vscode/
 
-# ОС
+
 .DS_Store
 Thumbs.db
 
-# Секрети (ключі Stripe, паролі) — лише локально
+
 .env
 .env.*
-
-# Матеріали курсової (записка, скріншоти, діаграми) та службові файли — не входять у репозиторій програми
-docs/
-.claude/
-backend/package-lock.json
-
-# Результати тестів
-frontend/.vitest/
